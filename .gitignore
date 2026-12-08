@@ -1,0 +1,6 @@
+build/
+tools/
+input/*
+!input/README.txt
+*.apk
+*.idsig
