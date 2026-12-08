@@ -29,6 +29,8 @@ Until that backend is live, the app uses its built-in texts.
 
 ## One-click install
 
+**Download:** [Zolify-installer (latest release)](https://github.com/Nanichowdary04/zolify/releases/latest)
+
 Requirements on the PC: Java 17+, Python 3 with Pillow (`pip install pillow`), and the Android SDK
 (Android Studio installs it). On the phone: USB debugging on.
 
