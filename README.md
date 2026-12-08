@@ -1,6 +1,6 @@
-# Wavora
+# Zolify
 
-A one-click rebrand of a [Morphe](https://morphe.software)-patched YouTube Music app into **Wavora**: its own name, icon,
+A one-click rebrand of a [Morphe](https://morphe.software)-patched YouTube Music app into **Zolify**: its own name, icon,
 landing page ("Developed by Nani") and header logo. It also removes the Morphe start-up animation, so the
 landing page goes straight into the music.
 
@@ -15,16 +15,16 @@ Until that backend is live, the app uses its built-in texts.
 
 | Landing page | App |
 |---|---|
-| <img src="screenshots/landing.png" width="270" alt="Wavora landing page: logo, Wavora, RIDE THE WAVE, Developed by Nani"> | <img src="screenshots/app.png" width="270" alt="Wavora home screen with the Wavora logo in the header"> |
+| <img src="screenshots/landing.png" width="270" alt="Zolify landing page: logo, Zolify, RIDE THE WAVE, Developed by Nani"> | <img src="screenshots/app.png" width="270" alt="Zolify home screen with the Zolify logo in the header"> |
 
 ## What it does
 
 | Before | After |
 |---|---|
-| "YT Music" icon and label | Wavora icon (orange play + sound waves) and label |
-| Opens straight into the app | 1.8 s landing page: logo, *Wavora*, *RIDE THE WAVE*, *Developed by Nani* |
+| "YT Music" icon and label | Zolify icon (orange play + sound waves) and label |
+| Opens straight into the app | 1.8 s landing page: logo, *Zolify*, *RIDE THE WAVE*, *Developed by Nani* |
 | 2 s Morphe "M" animation | Skipped |
-| "Music" logo in the app header | Wavora wordmark |
+| "Music" logo in the app header | Zolify wordmark |
 | Separate Google sign-in | Signs in automatically with the phone's Google account through GmsCore (microG) |
 
 ## One-click install
@@ -36,10 +36,10 @@ Requirements on the PC: Java 17+, Python 3 with Pillow (`pip install pillow`), a
 2. Plug in the phone.
 3. Double-click **`install.bat`**.
 
-It builds `Wavora.apk`, installs GmsCore if missing, then installs Wavora. With no phone connected it only
+It builds `Zolify.apk`, installs GmsCore if missing, then installs Zolify. With no phone connected it only
 builds the APK, which you can copy over and open on the phone.
 
-You can change the texts: `install.bat -Name Wavora -Tagline "RIDE THE WAVE" -Dev Nani`
+You can change the texts: `install.bat -Name Zolify -Tagline "RIDE THE WAVE" -Dev Nani`
 
 ## How it works
 

@@ -1,4 +1,4 @@
--- Wavora remote config: every installed copy reads this table when it opens.
+-- Zolify remote config: every installed copy reads this table when it opens.
 -- Anyone may READ (the app uses the public/publishable key); only the admin account may WRITE.
 
 create table if not exists public.app_config (
@@ -31,7 +31,7 @@ drop trigger if exists app_config_touch on public.app_config;
 create trigger app_config_touch before update on public.app_config for each row execute function public.touch_app_config();
 
 insert into public.app_config (key, value) values
-  ('name', 'Wavora'),
+  ('name', 'Zolify'),
   ('tagline', 'RIDE THE WAVE'),
   ('developer', 'Nani'),
   ('quote', ''),

@@ -1,4 +1,4 @@
-package com.nani.wavora;
+package com.nani.zolify;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -55,7 +55,7 @@ public class Splash extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        prefs = getSharedPreferences("wavora_config", MODE_PRIVATE);
+        prefs = getSharedPreferences("zolify_config", MODE_PRIVATE);
         int px = (int) (160 * getResources().getDisplayMetrics().density);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);

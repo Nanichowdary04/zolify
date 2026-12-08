@@ -1,6 +1,6 @@
 """Rebrand a decoded (apktool d -s) Morphe YouTube Music APK in place.
 
-Usage: python rebrand.py <decoded_dir> [--name Wavora] [--tagline "RIDE THE WAVE"] [--dev Nani]
+Usage: python rebrand.py <decoded_dir> [--name Zolify] [--tagline "RIDE THE WAVE"] [--dev Nani]
                          [--sb-url https://x.supabase.co --sb-key <publishable key>]
 Writes the landing page source to <decoded_dir>/../Splash.java for install.ps1 to compile.
 """
@@ -8,13 +8,13 @@ import argparse, glob, os, re, shutil
 from PIL import Image, ImageDraw, ImageFont
 
 ap = argparse.ArgumentParser()
-ap.add_argument("dir"); ap.add_argument("--name", default="Wavora")
+ap.add_argument("dir"); ap.add_argument("--name", default="Zolify")
 ap.add_argument("--tagline", default="RIDE THE WAVE"); ap.add_argument("--dev", default="Nani")
 ap.add_argument("--sb-url", default=""); ap.add_argument("--sb-key", default="")
 a = ap.parse_args()
 D, RES = a.dir, os.path.join(a.dir, "res")
 HERE = os.path.dirname(os.path.abspath(__file__))
-SPLASH = "com.nani.wavora.Splash"
+SPLASH = "com.nani.zolify.Splash"
 MUSIC = "com.google.android.apps.youtube.music.activities.MusicActivity"
 ORANGE, DARK = "#FF4D2E", (14, 14, 16, 255)
 
