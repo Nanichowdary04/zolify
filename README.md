@@ -13,13 +13,9 @@ Until that backend is live, the app uses its built-in texts.
 
 ## Screenshots
 
-| Launch | Landing page |
+| Landing page | App |
 |---|---|
-| <img src="screenshots/launch.png" width="260" alt="Wavora launch screen with the orange play-and-waves icon"> | <img src="screenshots/landing.png" width="260" alt="Wavora landing page: logo, Wavora, RIDE THE WAVE, Developed by Nani"> |
-
-In-app header with the Wavora wordmark:
-
-<img src="screenshots/header.png" width="540" alt="App header showing the Wavora logo">
+| <img src="screenshots/landing.png" width="270" alt="Wavora landing page: logo, Wavora, RIDE THE WAVE, Developed by Nani"> | <img src="screenshots/app.png" width="270" alt="Wavora home screen with the Wavora logo in the header"> |
 
 ## What it does
 
