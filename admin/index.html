@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wavora admin</title>
+<style>
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: #0e0e10; color: #e8e8ee; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px; display: grid; gap: 32px; grid-template-columns: 1fr 280px; }
+  h1 { grid-column: 1 / -1; margin: 0; font-size: 22px; }
+  label { display: block; margin: 14px 0 4px; color: #b0b0b8; font-size: 13px; }
+  input, textarea { width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid #33333a; border-radius: 6px; background: #18181c; color: inherit; font: inherit; }
+  button { margin-top: 18px; padding: 10px 18px; border: 0; border-radius: 6px; background: #ff4d2e; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  button.link { background: none; color: #b0b0b8; padding: 0; margin-left: 12px; }
+  #status { margin-top: 12px; min-height: 1.5em; color: #b0b0b8; }
+  .phone { border: 1px solid #33333a; border-radius: 24px; height: 520px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 24px; }
+  .logo { width: 96px; height: 96px; }
+  #p-name { font-size: 30px; font-weight: 700; letter-spacing: .15em; margin-top: 4px; }
+  #p-tag { font-size: 11px; letter-spacing: .15em; }
+  #p-quote { font-size: 13px; color: #d8d8e0; margin-top: 12px; }
+  #p-dev { font-size: 13px; color: #b0b0b8; margin-top: 28px; letter-spacing: .1em; }
+  [hidden] { display: none !important; }
+  @media (max-width: 700px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Wavora landing page</h1>
+
+  <section>
+    <form id="login">
+      <label for="email">Admin email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button>Sign in</button>
+    </form>
+
+    <form id="editor" hidden>
+      <label for="name">App name</label>
+      <input id="name" maxlength="24" required>
+      <label for="tagline">Tagline</label>
+      <input id="tagline" maxlength="40">
+      <label for="quote">Quote (optional)</label>
+      <textarea id="quote" rows="3" maxlength="160"></textarea>
+      <label for="developer">Developed by</label>
+      <input id="developer" maxlength="30" required>
+      <label for="accent">Accent colour</label>
+      <input id="accent" type="color">
+      <button>Save for all users</button><button type="button" class="link" id="logout">Sign out</button>
+    </form>
+    <p id="status" role="status"></p>
+  </section>
+
+  <aside aria-label="Preview">
+    <div class="phone">
+      <svg class="logo" viewBox="0 0 108 108" aria-hidden="true">
+        <path id="p-circle" fill="#FF4D2E" d="M46,32a22,22 0 1,1 0,44a22,22 0 1,1 0,-44z"/>
+        <path fill="#fff" d="M40,43L57,54L40,65z"/>
+        <path stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" d="M74,45a12,12 0 0,1 0,18"/>
+        <path id="p-arc" stroke="#FF4D2E" stroke-width="4" stroke-linecap="round" fill="none" d="M81,41a18,18 0 0,1 0,26"/>
+      </svg>
+      <div id="p-name"></div>
+      <div id="p-tag"></div>
+      <div id="p-quote"></div>
+      <div id="p-dev"></div>
+    </div>
+  </aside>
+</main>
+
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+
+  const KEYS = ["name", "tagline", "quote", "developer", "accent"];
+  const $ = (id) => document.getElementById(id);
+  const say = (msg) => { $("status").textContent = msg; };
+
+  const cfg = await fetch("../supabase/client.json").then((r) => r.json());
+  const sb = createClient(cfg.url, cfg.key);
+
+  function preview() {
+    $("p-name").textContent = $("name").value;
+    $("p-tag").textContent = $("tagline").value;
+    $("p-tag").style.color = $("accent").value;
+    const q = $("quote").value.trim();
+    $("p-quote").textContent = q ? `“${q}”` : "";
+    $("p-dev").textContent = `Developed by ${$("developer").value}`;
+  }
+
+  async function load() {
+    const { data, error } = await sb.from("app_config").select("key,value");
+    if (error) return say(`Could not load: ${error.message}`);
+    for (const { key, value } of data) if (KEYS.includes(key)) $(key).value = value;
+    preview();
+  }
+
+  async function show() {
+    const { data: { session } } = await sb.auth.getSession();
+    $("login").hidden = !!session;
+    $("editor").hidden = !session;
+    await load();
+  }
+
+  $("login").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    say("Signing in…");
+    const { error } = await sb.auth.signInWithPassword({ email: $("email").value, password: $("password").value });
+    say(error ? error.message : "");
+    if (!error) show();
+  });
+
+  $("editor").addEventListener("input", preview);
+  $("editor").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    say("Saving…");
+    const rows = KEYS.map((key) => ({ key, value: $(key).value.trim() }));
+    const { data, error } = await sb.from("app_config").upsert(rows).select("key");
+    // RLS turns a non-admin write into 0 rows instead of an error.
+    if (error) say(`Not saved: ${error.message}`);
+    else if (!data.length) say("Not saved: this account is not an admin.");
+    else say("Saved. Users see it the next time they open the app.");
+  });
+
+  $("logout").addEventListener("click", async () => { await sb.auth.signOut(); say(""); show(); });
+
+  show();
+</script>
+</body>
+</html>

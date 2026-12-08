@@ -1,6 +1,7 @@
 """Rebrand a decoded (apktool d -s) Morphe YouTube Music APK in place.
 
 Usage: python rebrand.py <decoded_dir> [--name Wavora] [--tagline "RIDE THE WAVE"] [--dev Nani]
+                         [--sb-url https://x.supabase.co --sb-key <publishable key>]
 Writes the landing page source to <decoded_dir>/../Splash.java for install.ps1 to compile.
 """
 import argparse, glob, os, re, shutil
@@ -9,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 ap = argparse.ArgumentParser()
 ap.add_argument("dir"); ap.add_argument("--name", default="Wavora")
 ap.add_argument("--tagline", default="RIDE THE WAVE"); ap.add_argument("--dev", default="Nani")
+ap.add_argument("--sb-url", default=""); ap.add_argument("--sb-key", default="")
 a = ap.parse_args()
 D, RES = a.dir, os.path.join(a.dir, "res")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -125,7 +127,7 @@ for n in ("morphe_startup_animation.json", "morphe_startup_animation_play.json",
 
 # 8. Landing page source with the chosen texts.
 src = rd(os.path.join(HERE, "src", "Splash.java"))
-for k, v in (("NAME", a.name), ("TAGLINE", a.tagline), ("DEV", a.dev)):
+for k, v in (("NAME", a.name), ("TAGLINE", a.tagline), ("DEV", a.dev), ("SB_URL", a.sb_url.rstrip("/")), ("SB_KEY", a.sb_key)):
     src = src.replace("{{%s}}" % k, v.replace("\\", "\\\\").replace('"', '\\"'))
 wr(os.path.join(os.path.dirname(os.path.abspath(D)), "Splash.java"), src)
 print("rebranded as", a.name, "-", aliases, "launcher aliases")

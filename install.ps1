@@ -6,6 +6,10 @@ param(
     [string]$Dev = "Nani",
     [string]$Apk = ""
 )
+# Remote config (optional): supabase\client.json = {"url": "...", "key": "<publishable key>"}
+$sb = @{ url = ""; key = "" }
+$cfg = Join-Path $PSScriptRoot "supabase\client.json"
+if (Test-Path $cfg) { $j = Get-Content $cfg -Raw | ConvertFrom-Json; $sb.url = $j.url; $sb.key = $j.key }
 $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
 $build = Join-Path $root "build"
@@ -49,11 +53,11 @@ New-Item -ItemType Directory -Force "$build\cls", "$build\dex" | Out-Null
 Step "Unpacking $(Split-Path $Apk -Leaf)"
 Run java -jar $apktool d -s -f $Apk -o "$build\app"
 Step "Rebranding as $Name"
-Run python "$root\rebrand.py" "$build\app" --name $Name --tagline $Tagline --dev $Dev
+Run python "$root\rebrand.py" "$build\app" --name $Name --tagline $Tagline --dev $Dev "--sb-url=$($sb.url)" "--sb-key=$($sb.key)"
 Step "Compiling landing page"
 New-Item -ItemType Directory -Force "$build\src\com\nani\wavora" | Out-Null
 Move-Item "$build\Splash.java" "$build\src\com\nani\wavora\Splash.java"
-Run javac -source 8 -target 8 -nowarn -cp $jar.FullName -d "$build\cls" "$build\src\com\nani\wavora\Splash.java"
+Run javac -encoding UTF-8 -source 8 -target 8 -nowarn -cp $jar.FullName -d "$build\cls" "$build\src\com\nani\wavora\Splash.java"
 $classes = @(Get-ChildItem "$build\cls" -Recurse -Filter *.class | ForEach-Object FullName)
 Run "$($bt.FullName)\d8.bat" --min-api 26 --lib $jar.FullName --output "$build\dex" @classes
 $next = 1 + (Get-ChildItem "$build\app\classes*.dex" | ForEach-Object { if ($_.Name -match 'classes(\d*)\.dex') { [int]("0" + $matches[1]) } } | Measure-Object -Maximum).Maximum
