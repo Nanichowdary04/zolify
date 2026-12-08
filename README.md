@@ -34,9 +34,15 @@ Until that backend is live, the app uses its built-in texts.
 Requirements on the PC: Java 17+, Python 3 with Pillow (`pip install pillow`), and the Android SDK
 (Android Studio installs it). On the phone: USB debugging on.
 
-1. Put your Morphe-patched YouTube Music APK in `input\` (and `GmsCore.apk` if the phone doesn't have it yet).
-2. Plug in the phone.
-3. Double-click **`install.bat`**.
+1. Download the installer zip above and unzip it.
+2. Get a Morphe-patched YouTube Music APK: install the [Morphe](https://morphe.software) manager, patch
+   YouTube Music with it, and export the patched APK. Put it in `input\`.
+3. If the phone doesn't have GmsCore (microG) yet, download `GmsCore.apk` from Morphe's site and put it in `input\` too.
+4. On the phone: Settings > About phone > Software information > tap **Build number** 7 times, then turn on
+   **USB debugging** in Developer options.
+5. Plug in the phone (allow the USB debugging prompt) and double-click **`install.bat`**.
+
+Zolify appears on your home screen a couple of minutes later.
 
 It builds `Zolify.apk`, installs GmsCore if missing, then installs Zolify. With no phone connected it only
 builds the APK, which you can copy over and open on the phone.
