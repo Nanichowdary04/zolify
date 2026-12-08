@@ -7,6 +7,10 @@ landing page goes straight into the music.
 > This repo contains **only my code and build script**. It does not include or distribute YouTube Music or any
 > APK. You patch your own copy, the same way ReVanced/Morphe work.
 
+**Status: in development.** The rebrand and one-click install work. In progress: remote config, so the
+landing page texts load from a Supabase table (`supabase/schema.sql`) and can be edited from `admin/index.html`.
+Until that backend is live, the app uses its built-in texts.
+
 ## What it does
 
 | Before | After |
